@@ -18,7 +18,7 @@ Refactoring changes the structure of code and keeps its behavior the same. Work 
 | Fixing a bug in messy code | Clean up the area where the bug hides so that the cause is easier to see. Fix the bug as a separate change. |
 | Reviewing code | Suggest simple cleanups for the author to make now. Describe and size the larger ones so the author can plan them. Edit the code only if asked to. |
 
-If the user has explicitly asked for a refactor, that decision is made. Go to step 2.
+If the user has explicitly asked for a refactor, that decision is made. Go to step 2. For a whole module or codebase, or a refactor that several agents should carry out, use `refactoring-orchestrator` if it is available.
 
 If none of these situations applies, say so and leave the code alone. Limit the refactor to the code the task touches, and report problems you notice elsewhere without fixing them.
 

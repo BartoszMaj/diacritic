@@ -4,6 +4,8 @@ Skills for AI coding agents. Each skill is a folder of instructions that an agen
 
 ## Skills
 
+Use `refactoring` for a change to a few files, and `refactoring-orchestrator` for a large one. The others cover specific problems and techniques.
+
 | Skill | What it does |
 |---|---|
 | [code-smells](skills/code-smells/SKILL.md) | Finds code smells, checks each against its known exceptions, and reports which to fix first and with which refactoring. Does not edit code. Based on [Code Smells](https://refactoring.guru/refactoring/smells) from Refactoring.Guru. |
@@ -15,6 +17,7 @@ Skills for AI coding agents. Each skill is a folder of instructions that an agen
 | [generalization](skills/generalization/SKILL.md) | Moves members up and down class hierarchies, adds or merges levels, and switches between inheritance and delegation with twelve techniques, such as Pull Up Method and Extract Superclass. Says when a hierarchy is not needed. Based on [Dealing with Generalization](https://refactoring.guru/refactoring/techniques/dealing-with-generalization) from Refactoring.Guru. |
 | [design-patterns](skills/design-patterns/SKILL.md) | Decides whether a design pattern is worth its cost, picks among the 22 classic patterns or a lighter language feature, and applies or removes one without changing behavior. Recommends first and edits code only when asked. Based on [Design Patterns](https://refactoring.guru/design-patterns) from Refactoring.Guru. |
 | [refactoring](skills/refactoring/SKILL.md) | Decides whether a refactor is worth doing now, then carries it out in small steps that preserve behavior, with tests run after each one. Based on [When to refactor](https://refactoring.guru/refactoring/when) and [How to refactor](https://refactoring.guru/refactoring/how-to) from Refactoring.Guru. |
+| [refactoring-orchestrator](skills/refactoring-orchestrator/SKILL.md) | Runs a large refactoring with several subagents: parallel analysis, a plan you approve, implementation in separate worktrees, a round of reviews, and one combined pull request. Uses the other skills for the techniques. |
 
 ## Install
 
