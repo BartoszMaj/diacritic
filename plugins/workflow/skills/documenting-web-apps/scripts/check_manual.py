@@ -13,6 +13,7 @@ IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"}
 LOADS = {"img": ["src", "srcset"], "script": ["src"], "link": ["href"], "iframe": ["src"],
          "source": ["src", "srcset"], "video": ["src", "poster"], "audio": ["src"],
          "embed": ["src"], "object": ["data"], "image": ["href", "xlink:href"]}
+ACCENT = re.compile(r"--accent:\s*([^;}]+)")
 LOCAL_ADDRESS = re.compile(r"\b(?:localhost|127\.0\.0\.1|0\.0\.0\.0)\b|\[::1\]", re.I)
 CSS_LOAD = re.compile(r"url\(\s*['\"]?([^'\")]+)|@import\s+['\"]([^'\"]+)", re.I)
 
@@ -21,6 +22,8 @@ class Manual(HTMLParser):
     def __init__(self):
         super().__init__()
         self.ids, self.links, self.files, self.problems = [], [], [], []
+        self.pages, self.roles, self.menu, self.accent = [], [], set(), None
+        self.page = None
         self.todos, self.todo_tag, self.depth = [], None, 0
         self.in_style = self.in_nav = False
 
@@ -34,6 +37,20 @@ class Manual(HTMLParser):
         elif self.todo_tag is None and "todo" in (attrs.get("class") or "").split():
             self.todo_tag, self.depth = tag, 1
             self.todos.append([line, ""])
+        classes = (attrs.get("class") or "").split()
+        if "page" in classes:
+            self.page = {"tag": tag, "depth": 0, "line": line, "id": None, "guide": "guide" in classes,
+                         "roles": (attrs.get("data-roles") or "").split()}
+            self.pages.append(self.page)
+        if self.page:
+            if tag == self.page["tag"]:
+                self.page["depth"] += 1
+            if tag in ("h1", "h2", "h3") and attrs.get("id") and not self.page["id"]:
+                self.page["id"] = attrs["id"]
+        if attrs.get("data-role"):
+            self.roles.append((attrs["data-role"], line))
+        if self.in_nav and tag == "a":
+            self.menu.add(unquote((attrs.get("href") or "").lstrip("#")))
         if tag == "nav":
             self.in_nav = True
         if tag == "style":
@@ -60,6 +77,10 @@ class Manual(HTMLParser):
         self.css(attrs.get("style") or "", line)
 
     def handle_endtag(self, tag):
+        if self.page and tag == self.page["tag"]:
+            self.page["depth"] -= 1
+            if self.page["depth"] == 0:
+                self.page = None
         if self.todo_tag == tag:
             self.depth -= 1
             if self.depth == 0:
@@ -72,6 +93,10 @@ class Manual(HTMLParser):
     def handle_data(self, data):
         if self.in_style:
             self.css(data, self.getpos()[0])
+            match = ACCENT.search(data)
+            if match:
+                line = self.getpos()[0] + data.count("\n", 0, match.start())
+                self.accent = (match.group(1).strip(), line)
             return
         if self.todo_tag:
             self.todos[-1][1] += data
@@ -83,6 +108,50 @@ class Manual(HTMLParser):
     def css(self, text, line):
         for match in CSS_LOAD.finditer(text):
             self.files.append(((match.group(1) or match.group(2)).strip(), line))
+
+
+def contrast_with_white(color):
+    """Return the contrast ratio of a hex color with white, or None if it is not a hex color."""
+    match = re.fullmatch(r"#([0-9a-f]{3}|[0-9a-f]{6})", color, re.I)
+    if not match:
+        return None
+    digits = match.group(1)
+    if len(digits) == 3:
+        digits = "".join(digit * 2 for digit in digits)
+    parts = [int(digits[start:start + 2], 16) / 255 for start in (0, 2, 4)]
+    red, green, blue = [part / 12.92 if part <= 0.04045 else ((part + 0.055) / 1.055) ** 2.4 for part in parts]
+    return 1.05 / (0.2126 * red + 0.7152 * green + 0.0722 * blue + 0.05)
+
+
+def check_pages(manual):
+    """Check what the sidebar and the role choice depend on. A manual without pages has neither."""
+    problems = []
+    if not manual.pages:
+        return problems
+    roles = {role for role, _ in manual.roles}
+    used = {role for page in manual.pages for role in page["roles"]}
+    for page in manual.pages:
+        name = page["id"]
+        if not name:
+            problems.append((page["line"], "page has no title with an id"))
+        elif name not in manual.menu:
+            problems.append((page["line"], f"page is missing from the sidebar: {name}"))
+        if page["guide"] and roles and not page["roles"]:
+            problems.append((page["line"], f"guide has no role: {name}"))
+        for role in page["roles"]:
+            if role not in roles:
+                problems.append((page["line"], f"guide names an unknown role: {role}"))
+    for role, line in manual.roles:
+        if role not in used:
+            problems.append((line, f"role has no guide: {role}"))
+    if manual.accent:
+        color, line = manual.accent
+        ratio = contrast_with_white(color)
+        if ratio is None:
+            problems.append((line, f"accent color is not a hex color, so its contrast is not checked: {color}"))
+        elif ratio < 4.5:
+            problems.append((line, f"accent color is too light: {color} has a contrast of {ratio:.1f}:1 with white, and needs 4.5:1"))
+    return problems
 
 
 def split(target):
@@ -108,7 +177,7 @@ def check(path):
     manual = Manual()
     manual.feed(path.read_text(encoding="utf-8"))
     manual.close()
-    problems = manual.problems
+    problems = manual.problems + check_pages(manual)
     root = path.resolve().parent
 
     seen = set()
