@@ -6,7 +6,7 @@
     {
       "name": "diacritic",
       "source": "./",
-      "description": "Agent skills for finding code smells and refactoring safely"
+      "description": "Agent skills for finding code smells, refactoring safely, and choosing design patterns"
     }
   ]
 }
