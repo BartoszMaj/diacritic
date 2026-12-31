@@ -33,7 +33,7 @@ If tests cannot be run or written, tell the user what is unprotected. Keep to lo
 
 ## 3. Refactor in small steps
 
-Name the specific problem first (for example, "this method does validation and persistence") and list the steps that address it. If the problem is unclear and the `code-smells` skill is available, use it to diagnose the code first. Then, for each step:
+Name the specific problem first (for example, "this method does validation and persistence") and list the steps that address it. If the problem is unclear and the `code-smells` skill is available, use it to diagnose the code first. For changes inside a method, `composing-methods` has the steps for each technique. Then, for each step:
 
 1. Make one refactoring: one rename, one extraction, one move.
 2. Run the relevant tests.

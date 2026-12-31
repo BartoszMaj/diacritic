@@ -7,6 +7,7 @@ Skills for AI coding agents. Each skill is a folder of instructions that an agen
 | Skill | What it does |
 |---|---|
 | [code-smells](skills/code-smells/SKILL.md) | Finds code smells, checks each against its known exceptions, and reports which to fix first and with which refactoring. Does not edit code. Based on [Code Smells](https://refactoring.guru/refactoring/smells) from Refactoring.Guru. |
+| [composing-methods](skills/composing-methods/SKILL.md) | Breaks up and clarifies long or tangled methods with nine techniques, such as Extract Method and Replace Temp with Query, each with the checks that keep behavior the same. Based on [Composing Methods](https://refactoring.guru/refactoring/techniques/composing-methods) from Refactoring.Guru. |
 | [refactoring](skills/refactoring/SKILL.md) | Decides whether a refactor is worth doing now, then carries it out in small steps that preserve behavior, with tests run after each one. Based on [When to refactor](https://refactoring.guru/refactoring/when) and [How to refactor](https://refactoring.guru/refactoring/how-to) from Refactoring.Guru. |
 
 ## Install
