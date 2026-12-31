@@ -130,6 +130,8 @@ When only one or two steps differ and they need no state, pass them as values or
 
 Steps usually run in a fixed order for a reason, so prevent overriding of the main method if the language can.
 
+If `design-patterns` is available, it has Ruby and TypeScript examples under Template Method.
+
 ## Replace Inheritance with Delegation
 
 If the parent is a thin layer over a list, a map, or a few fields, the class can hold that data directly and define the few methods it needs. This avoids a nested object in stored data. Steps 1, 2, 6, and 7 still apply.

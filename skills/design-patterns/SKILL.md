@@ -86,7 +86,7 @@ If two still fit, take the one with fewer new types.
 
 ## 3. Apply it
 
-Use the form the language and codebase favor. Functions, closures, modules, and records are valid participants, and class diagrams from other languages are only a guide. Search for how the codebase already solves the same problem, and follow that. Name things after the domain, such as `ShippingRate`. Add the pattern name only if it helps the reader.
+Use the form the language and codebase favor. Functions, closures, modules, and records are valid participants, and class diagrams from other languages are only a guide. For Ruby, see [Ruby examples](references/examples-ruby.md). For TypeScript and JavaScript, see [TypeScript examples](references/examples-typescript.md). Each has a contents list and one section for each pattern, so read only the sections you need, and the notes at the top. Search for how the codebase already solves the same problem, and follow that. Name things after the domain, such as `ShippingRate`. Add the pattern name only if it helps the reader.
 
 **New code:** write the simplest version for the cases that exist. Add the seam where they differ and nowhere else.
 
@@ -138,4 +138,4 @@ After changing code, also give the parts you added or removed, how you checked t
 
 ## Source
 
-Based on [Design Patterns](https://refactoring.guru/design-patterns) from Refactoring.Guru.
+Based on [Design Patterns](https://refactoring.guru/design-patterns) from Refactoring.Guru, with its [Ruby](https://refactoring.guru/design-patterns/ruby) and [TypeScript](https://refactoring.guru/design-patterns/typescript) pages. The code examples are original.

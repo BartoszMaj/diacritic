@@ -98,7 +98,7 @@ If there is code after the nesting that must always run, use `finally` or the la
 
 Use this when several methods branch on the same thing, or new cases arrive often. For a single conditional, leave it. If each case only selects a value, use a lookup table.
 
-1. Set up the types. Use an existing hierarchy, or create one. If the value never changes for an object, use subclasses. If it can change, or the class cannot be subclassed, use a separate state or strategy object. `organizing-data` has the steps for both, if available.
+1. Set up the types. Use an existing hierarchy, or create one. If the value never changes for an object, use subclasses. If it can change, or the class cannot be subclassed, use a separate state or strategy object. If they are available, `organizing-data` has the steps for both, and `design-patterns` has Ruby and TypeScript examples of State and Strategy.
 2. If the conditional is part of a longer method, extract it first.
 3. Choose one case. Override the method in its type, and copy the branch into it. Remove the branch from the conditional, and run the tests.
 4. Repeat for each case. Watch for `switch` cases that fall through, and for one branch that handles several cases.

@@ -123,7 +123,7 @@ Opposite: Replace Subclass with Fields.
 Use this when the code selects behavior and can change, or when the class cannot be subclassed.
 
 1. Put the code behind a getter with Self Encapsulate Field.
-2. Create a base type for the code, with a getter for the raw value. Call it a state if the code describes the whole condition of the object, such as an order's status. Call it a strategy if it only selects an algorithm. The structure is the same.
+2. Create a base type for the code, with a getter for the raw value. Call it a state if the code describes the whole condition of the object, such as an order's status. Call it a strategy if it only selects an algorithm. The structure is the same. If `design-patterns` is available, it has Ruby and TypeScript examples of both, including lighter forms without classes.
 3. Create an implementation for each value.
 4. Add a factory that turns a raw code into its implementation. This should be the only conditional on the code that remains.
 5. Store the state object in the original class. The setter for the code gets the matching object from the factory.
