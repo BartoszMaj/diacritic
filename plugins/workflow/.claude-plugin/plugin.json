@@ -1,0 +1,7 @@
+{
+  "name": "diacritic-workflow",
+  "description": "Agent skills for reviewing changes, answering review comments, working on tickets in parallel, checking facts against documentation, and writing user manuals",
+  "author": { "name": "Bartosz Maj" },
+  "repository": "https://github.com/BartoszMaj/diacritic",
+  "license": "MIT"
+}

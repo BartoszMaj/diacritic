@@ -4,6 +4,10 @@ Skills for AI coding agents. Each skill is a folder of instructions that an agen
 
 ## Skills
 
+The skills come in two plugins, which you can install separately.
+
+### diacritic: refactoring and design
+
 Use `refactoring` for a change to a few files, and `refactoring-orchestrator` for a large one. The others cover specific problems and techniques.
 
 | Skill | What it does |
@@ -19,6 +23,18 @@ Use `refactoring` for a change to a few files, and `refactoring-orchestrator` fo
 | [refactoring](skills/refactoring/SKILL.md) | Decides whether a refactor is worth doing now, then carries it out in small steps that preserve behavior, with tests run after each one. Based on [When to refactor](https://refactoring.guru/refactoring/when) and [How to refactor](https://refactoring.guru/refactoring/how-to) from Refactoring.Guru. |
 | [refactoring-orchestrator](skills/refactoring-orchestrator/SKILL.md) | Runs a large refactoring with several subagents: parallel analysis, a plan you approve, implementation in separate worktrees, a round of reviews, and one combined pull request. Uses the other skills for the techniques. |
 
+### diacritic-workflow: everyday development work
+
+| Skill | What it does |
+|---|---|
+| [review-loop](plugins/workflow/skills/review-loop/SKILL.md) | Reviews a branch or pull request with several independent reviewers, confirms each finding, fixes the real ones in separate worktrees, and reviews again. Only reports if you ask only for a review. |
+| [address-review](plugins/workflow/skills/address-review/SKILL.md) | Works through the comments on a GitHub pull request: checks each one, fixes what is real, pushes, and replies in the thread with the commit or the evidence. |
+| [parallel-tickets](plugins/workflow/skills/parallel-tickets/SKILL.md) | Sorts tickets into ready, blocked, and unclear, then works on the ready ones at the same time, each with its own agent, worktree, branch, and pull request. |
+| [docs-first](plugins/workflow/skills/docs-first/SKILL.md) | Makes the agent look up settings, flags, and API behavior before it answers, and name the source. |
+| [documenting-web-apps](plugins/workflow/skills/documenting-web-apps/SKILL.md) | Writes a printable user manual by signing in to the app as each role and walking through every flow, with screenshots. |
+
+`address-review` needs the [GitHub CLI](https://cli.github.com/), and `documenting-web-apps` needs a tool that controls a browser.
+
 ## Install
 
 ### Claude Code
@@ -28,9 +44,12 @@ Run these inside Claude Code:
 ```text
 /plugin marketplace add BartoszMaj/diacritic
 /plugin install diacritic@diacritic
+/plugin install diacritic-workflow@diacritic
 ```
 
-Skills load automatically when a request matches. To run one directly, type its name with the plugin prefix, for example `/diacritic:refactoring`.
+Install one or both.
+
+Skills load automatically when a request matches. To run one directly, type its name with the plugin prefix, for example `/diacritic:refactoring` or `/diacritic-workflow:review-loop`.
 
 To get later changes:
 
@@ -50,9 +69,9 @@ Add `--list` to see the available skills, or `--skill refactoring` to install on
 
 ## Add a skill
 
-1. Create `skills/<name>/SKILL.md` with `name` and `description` in the frontmatter.
+1. Create `skills/<name>/SKILL.md`, or `plugins/workflow/skills/<name>/SKILL.md` for the workflow plugin, with `name` and `description` in the frontmatter.
 2. Add it to the table above.
-3. Run `claude plugin validate .` from the repo root.
+3. Run `claude plugin validate .` and `claude plugin validate plugins/workflow` from the repo root.
 
 ## License
 

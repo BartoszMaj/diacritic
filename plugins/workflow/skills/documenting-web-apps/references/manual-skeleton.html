@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example App: User Manual</title>
+<style>
+  body { font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.5; max-width: 780px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+  h1, h2, h3 { line-height: 1.25; }
+  h2 { border-bottom: 1px solid #ddd; padding-bottom: 0.25rem; margin-top: 2.5rem; }
+  nav#toc ul { list-style: none; padding-left: 0; }
+  nav#toc ul ul { padding-left: 1.25rem; }
+  nav#toc li { margin: 0.25rem 0; }
+  nav#toc a { text-decoration: none; }
+  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; }
+  figure { margin: 1rem 0; }
+  figcaption { font-size: 0.9rem; color: #555; margin-top: 0.25rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { border: 1px solid #ddd; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+  .todo { background: #fff3b0; padding: 0 0.2rem; }
+  code { background: #f4f4f6; padding: 0.1rem 0.3rem; border-radius: 3px; }
+
+  /* In print, the main sections start on a new page, and figures stay whole.
+     Add class "short" to a section that needs no page of its own. */
+  @media print {
+    nav#toc { page-break-after: always; }
+    h2 { page-break-before: always; }
+    h2:first-of-type, h2.short { page-break-before: auto; }
+    h2, h3 { page-break-after: avoid; }
+    tr, figure { page-break-inside: avoid; }
+    img { max-height: 190mm; width: auto; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Example App: User Manual</h1>
+
+<p>Say what the app is for, and who this manual is for.</p>
+
+<nav id="toc">
+  <h2>Contents</h2>
+  <ul>
+    <li><a href="#getting-started">Getting started</a>
+      <ul>
+        <li><a href="#getting-started-sign-in">Sign in</a></li>
+      </ul>
+    </li>
+    <li><a href="#admin">Guides for admins</a>
+      <ul>
+        <li><a href="#admin-users-invite">Invite a person</a></li>
+      </ul>
+    </li>
+    <li><a href="#member">Guides for members</a>
+      <ul>
+        <li><a href="#member-tasks-add">Add a task</a></li>
+      </ul>
+    </li>
+    <li><a href="#troubleshooting">Troubleshooting</a>
+      <ul>
+        <li><a href="#troubleshooting-empty-title">"Title is required"</a></li>
+      </ul>
+    </li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#support">Support</a></li>
+  </ul>
+</nav>
+
+<h2 id="getting-started">Getting started</h2>
+<h3 id="getting-started-sign-in">Sign in</h3>
+<p>Say how each role gets an account, for example through an invitation email,
+and what the sign-in form asks for. Never print a working password.</p>
+
+<!-- One h2 for each role, and one h3 for each flow. Ids have the form
+     role-feature or role-feature-flow. Keep them when the
+     manual is rebuilt, because people and agents link to them. -->
+<h2 id="admin">Guides for admins</h2>
+<h3 id="admin-users-invite">Invite a person</h3>
+<ol>
+  <li>From the Dashboard, select <strong>Manage Users</strong>.</li>
+  <li>Select <strong>Invite</strong>, enter an email address, and select <strong>Send</strong>. The person appears in the list as "Invited".</li>
+</ol>
+<figure>
+  <img src="assets/admin-users-invite-list.png" alt="Manage Users page showing a table of usernames and roles">
+  <figcaption>The Manage Users page, listing every account and its role.</figcaption>
+</figure>
+
+<h2 id="member">Guides for members</h2>
+<h3 id="member-tasks-add">Add a task</h3>
+<ol>
+  <li>From Tasks, select <strong>New Task</strong>.</li>
+  <li>Enter a title and (optionally) a due date, then select <strong>Save Task</strong>.</li>
+</ol>
+<figure>
+  <img src="assets/member-tasks-add-form.png" alt="New Task form with Title and Due date fields">
+  <figcaption>The New Task form.</figcaption>
+</figure>
+
+<h2 id="troubleshooting" class="short">Troubleshooting</h2>
+<h3 id="troubleshooting-empty-title">"Title is required"</h3>
+<p>The Title field was empty. Enter a title, and select
+<strong>Save Task</strong> again.</p>
+
+<h2 id="faq" class="short">FAQ</h2>
+<p>No questions yet.</p>
+
+<h2 id="support" class="short">Support</h2>
+<p>For help, contact <span class="todo">[add the support contact]</span>.</p>
+
+</body>
+</html>
