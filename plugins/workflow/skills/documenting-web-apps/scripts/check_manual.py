@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a user manual for broken links, missing images, and outside files."""
+"""Check a user manual for broken links, missing images, outside files, and leftovers."""
 import argparse
 import os
 import re
@@ -13,6 +13,7 @@ IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"}
 LOADS = {"img": ["src", "srcset"], "script": ["src"], "link": ["href"], "iframe": ["src"],
          "source": ["src", "srcset"], "video": ["src", "poster"], "audio": ["src"],
          "embed": ["src"], "object": ["data"], "image": ["href", "xlink:href"]}
+LOCAL_ADDRESS = re.compile(r"\b(?:localhost|127\.0\.0\.1|0\.0\.0\.0)\b|\[::1\]", re.I)
 CSS_LOAD = re.compile(r"url\(\s*['\"]?([^'\")]+)|@import\s+['\"]([^'\"]+)", re.I)
 
 
@@ -20,6 +21,7 @@ class Manual(HTMLParser):
     def __init__(self):
         super().__init__()
         self.ids, self.links, self.files, self.problems = [], [], [], []
+        self.todos, self.todo_tag, self.depth = [], None, 0
         self.in_style = self.in_nav = False
 
     def handle_starttag(self, tag, attrs):
@@ -27,6 +29,11 @@ class Manual(HTMLParser):
         line = self.getpos()[0]
         if attrs.get("id"):
             self.ids.append((attrs["id"], line))
+        if self.todo_tag == tag:
+            self.depth += 1
+        elif self.todo_tag is None and "todo" in (attrs.get("class") or "").split():
+            self.todo_tag, self.depth = tag, 1
+            self.todos.append([line, ""])
         if tag == "nav":
             self.in_nav = True
         if tag == "style":
@@ -53,6 +60,10 @@ class Manual(HTMLParser):
         self.css(attrs.get("style") or "", line)
 
     def handle_endtag(self, tag):
+        if self.todo_tag == tag:
+            self.depth -= 1
+            if self.depth == 0:
+                self.todo_tag = None
         if tag == "style":
             self.in_style = False
         if tag == "nav":
@@ -61,6 +72,13 @@ class Manual(HTMLParser):
     def handle_data(self, data):
         if self.in_style:
             self.css(data, self.getpos()[0])
+            return
+        if self.todo_tag:
+            self.todos[-1][1] += data
+        match = LOCAL_ADDRESS.search(data)
+        if match:
+            line = self.getpos()[0] + data.count("\n", 0, match.start())
+            self.problems.append((line, f"address of a local machine: {match.group()}"))
 
     def css(self, text, line):
         for match in CSS_LOAD.finditer(text):
@@ -114,6 +132,8 @@ def check(path):
             problems.append((line, f"not a valid address: {target}"))
             continue
         if parts.scheme or parts.netloc:
+            if LOCAL_ADDRESS.search(parts.netloc):
+                problems.append((line, f"link to a local machine: {target}"))
             continue
         if parts.path and unquote(parts.path) != path.name:
             local(target, line, "linked file")
@@ -141,7 +161,8 @@ def check(path):
     if assets.is_dir():
         unused = sorted(file for file in assets.rglob("*")
                         if file.suffix.lower() in IMAGE_TYPES and file.resolve() not in used)
-    return sorted(problems), [str(file.relative_to(root)) for file in unused]
+    todos = [(line, " ".join(text.split())) for line, text in manual.todos]
+    return sorted(problems), [str(file.relative_to(root)) for file in unused], todos
 
 
 def main():
@@ -152,13 +173,15 @@ def main():
         sys.exit(f"No such file: {path}")
 
     try:
-        problems, unused = check(path)
+        problems, unused, todos = check(path)
     except UnicodeDecodeError:
         sys.exit(f"{path} is not saved as UTF-8")
     for line, text in problems:
         print(f"{path}:{line}: {text}")
     for name in unused:
         print(f"unused screenshot: {name}")
+    for line, text in todos:
+        print(f"{path}:{line}: still to fill in: {text}")
     if problems or unused:
         print(f"{len(problems)} problem(s), {len(unused)} unused screenshot(s)")
         sys.exit(1)
