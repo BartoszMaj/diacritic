@@ -33,7 +33,21 @@ If tests cannot be run or written, tell the user what is unprotected. Keep to lo
 
 ## 3. Refactor in small steps
 
-Name the specific problem first (for example, "this method does validation and persistence") and list the steps that address it. If the problem is unclear and the `code-smells` skill is available, use it to diagnose the code first. For changes inside a method, `composing-methods` has the steps for each technique. For moving code between classes or modules, use `moving-features`. For how data is represented and protected, use `organizing-data`. For branching logic, use `simplifying-conditionals`. For names, parameters, and signatures, use `simplifying-method-calls`. Then, for each step:
+Name the specific problem first (for example, "this method does validation and persistence") and list the steps that address it.
+
+These companion skills have the steps for specific techniques. Use them if they are available:
+
+| Need | Skill |
+|---|---|
+| Work out what is wrong | `code-smells` |
+| Change the inside of a method | `composing-methods` |
+| Move code between classes or modules | `moving-features` |
+| Change how data is represented and protected | `organizing-data` |
+| Untangle branching logic | `simplifying-conditionals` |
+| Change names, parameters, and signatures | `simplifying-method-calls` |
+| Change class hierarchies and shared interfaces | `generalization` |
+
+For each step:
 
 1. Make one refactoring: one rename, one extraction, one move.
 2. Run the relevant tests.
