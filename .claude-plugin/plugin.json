@@ -1,0 +1,7 @@
+{
+  "name": "diacritic",
+  "description": "Agent skills for software development, starting with safe, step-by-step refactoring",
+  "author": { "name": "Bartosz Maj" },
+  "repository": "https://github.com/BartoszMaj/diacritic",
+  "license": "MIT"
+}

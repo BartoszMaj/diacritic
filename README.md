@@ -1,0 +1,48 @@
+# diacritic
+
+Skills for AI coding agents. Each skill is a folder of instructions that an agent loads when a task calls for it.
+
+## Skills
+
+| Skill | What it does |
+|---|---|
+| [refactoring](skills/refactoring/SKILL.md) | Decides whether a refactor is worth doing now, then carries it out in small steps that preserve behavior, with tests run after each one. Based on [When to refactor](https://refactoring.guru/refactoring/when) and [How to refactor](https://refactoring.guru/refactoring/how-to) from Refactoring.Guru. |
+
+## Install
+
+### Claude Code
+
+Run these inside Claude Code:
+
+```text
+/plugin marketplace add BartoszMaj/diacritic
+/plugin install diacritic@diacritic
+```
+
+Skills load automatically when a request matches. To run one directly, type its name with the plugin prefix, for example `/diacritic:refactoring`.
+
+To get later changes:
+
+```text
+/plugin marketplace update diacritic
+```
+
+### Other agents
+
+The [`skills`](https://github.com/vercel-labs/skills) CLI installs to Cursor, Codex, OpenCode, Claude Code and others. It needs Node.js 22.20 or later.
+
+```bash
+npx skills add BartoszMaj/diacritic
+```
+
+Add `--list` to see the available skills, or `--skill refactoring` to install only one.
+
+## Add a skill
+
+1. Create `skills/<name>/SKILL.md` with `name` and `description` in the frontmatter.
+2. Add it to the table above.
+3. Run `claude plugin validate .` from the repo root.
+
+## License
+
+[MIT](LICENSE)
