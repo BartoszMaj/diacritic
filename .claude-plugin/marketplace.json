@@ -7,6 +7,11 @@
       "name": "diacritic",
       "source": "./",
       "description": "Agent skills for finding code smells, refactoring safely, and choosing design patterns"
+    },
+    {
+      "name": "diacritic-workflow",
+      "source": "./plugins/workflow",
+      "description": "Agent skills for reviewing changes, answering review comments, working on tickets in parallel, checking facts against documentation, and writing user manuals"
     }
   ]
 }
