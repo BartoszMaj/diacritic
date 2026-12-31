@@ -1,6 +1,6 @@
 {
   "name": "diacritic",
-  "description": "Agent skills for finding code smells and refactoring safely",
+  "description": "Agent skills for finding code smells, refactoring safely, and choosing design patterns",
   "author": { "name": "Bartosz Maj" },
   "repository": "https://github.com/BartoszMaj/diacritic",
   "license": "MIT"

@@ -46,6 +46,7 @@ These companion skills have the steps for specific techniques. Use them if they 
 | Untangle branching logic | `simplifying-conditionals` |
 | Change names, parameters, and signatures | `simplifying-method-calls` |
 | Change class hierarchies and shared interfaces | `generalization` |
+| Decide on, apply, or remove a design pattern | `design-patterns` |
 
 For each step:
 
