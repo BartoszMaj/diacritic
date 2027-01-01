@@ -5,108 +5,538 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Example App: User Manual</title>
 <style>
-  body { font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.5; max-width: 780px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
-  h1, h2, h3 { line-height: 1.25; }
-  h2 { border-bottom: 1px solid #ddd; padding-bottom: 0.25rem; margin-top: 2.5rem; }
-  nav#toc ul { list-style: none; padding-left: 0; }
-  nav#toc ul ul { padding-left: 1.25rem; }
-  nav#toc li { margin: 0.25rem 0; }
-  nav#toc a { text-decoration: none; }
-  img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; }
-  figure { margin: 1rem 0; }
-  figcaption { font-size: 0.9rem; color: #555; margin-top: 0.25rem; }
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
-  th, td { border: 1px solid #ddd; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
-  .todo { background: #fff3b0; padding: 0 0.2rem; }
-  code { background: #f4f4f6; padding: 0.1rem 0.3rem; border-radius: 3px; }
+  /* Take the accent from the app's main button. White text must be readable on it: a contrast of at least 4.5:1.
+     The other shades are mixed from it. */
+  :root {
+    --accent: #1f5fa8;
+    --accent-dark: color-mix(in srgb, var(--accent) 65%, black);
+    --tint: color-mix(in srgb, var(--accent) 14%, white);
+    --surface: color-mix(in srgb, var(--accent) 5%, #fafafb);
+    --text: #1b1c1f; --quiet: #565a61; --line: #e0e2e7;
+    --shadow: 0 1px 2px rgba(20, 25, 35, 0.06), 0 4px 16px rgba(20, 25, 35, 0.07);
+  }
 
-  /* In print, the main sections start on a new page, and figures stay whole.
-     Add class "short" to a section that needs no page of its own. */
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.65 "Inter", "Roboto", "Segoe UI Variable", system-ui, sans-serif; color: var(--text); background: #fff; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { line-height: 1.2; letter-spacing: -0.015em; font-weight: 650; }
+  h1 { font-size: 2.4rem; letter-spacing: -0.03em; margin: 0 0 0.75rem; }
+  h2 { font-size: 1.3rem; margin: 2.5rem 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 2rem 0 0.4rem; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .page [tabindex="-1"]:focus { outline: none; }
+  main { max-width: 860px; margin: 0 auto; padding: 3rem 2.5rem 5rem; }
+  button, input, select { font: inherit; color: inherit; }
+  table { border-collapse: collapse; width: 100%; margin: 1.25rem 0; }
+  th, td { border-bottom: 1px solid var(--line); padding: 0.7rem 0.75rem; text-align: left; vertical-align: top; }
+  th { font-size: 0.85rem; color: var(--quiet); }
+  code { background: var(--surface); padding: 0.1rem 0.35rem; border-radius: 6px; }
+  .todo { background: #fff0a8; padding: 0.05rem 0.35rem; border-radius: 6px; }
+  .icon { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .steps { list-style: none; padding: 0; margin: 1.75rem 0; counter-reset: step; }
+  .steps > li { position: relative; padding: 0.2rem 0 1.6rem 3.5rem; counter-increment: step; }
+  .steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--tint); color: var(--accent-dark); text-align: center; line-height: 2.1rem; font-weight: 650; font-size: 0.95rem; }
+  .steps > li:not(:last-child)::after { content: ""; position: absolute; left: calc(1.05rem - 1px); top: 2.45rem; bottom: 0.3rem; width: 2px; border-radius: 2px; background: var(--line); }
+  .warning { border-radius: 14px; background: #fff1dc; color: #5c3300; padding: 0.9rem 1.15rem; margin: 1.25rem 0; }
+  figure { margin: 1rem 0 0.25rem; }
+  img { max-width: 100%; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  figcaption { font-size: 0.9rem; color: var(--quiet); margin-top: 0.5rem; }
+  .about { font-size: 0.9rem; color: var(--quiet); margin: 0 0 0.5rem; }
+
+  #toc { padding: 1.25rem 1rem; }
+  #toc ul { list-style: none; margin: 0; padding: 0; }
+  #toc a { display: block; padding: 0.45rem 0.85rem; border-radius: 10px; color: inherit; text-decoration: none; font-size: 0.95rem; line-height: 1.4; }
+  #toc .top { display: flex; align-items: center; gap: 0.25rem; margin-bottom: 1rem; }
+  #toc .name { flex: 1; margin: 0; }
+  #toc .name a { display: flex; align-items: center; gap: 0.6rem; font-weight: 650; font-size: 1.05rem; }
+  #toc .topic-name { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.25rem; padding: 0.3rem 0.85rem; font-size: 0.85rem; font-weight: 600; color: var(--quiet); }
+  #toc .topic-name .icon { width: 1.1rem; height: 1.1rem; }
+
+  .cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+  .cards a { display: block; height: 100%; padding: 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--quiet); font-size: 0.95rem; line-height: 1.5; text-decoration: none; }
+  .cards strong { display: block; color: var(--text); font-size: 1.05rem; font-weight: 650; }
+
+  /* Parts that only the script uses. Without it, the manual is one long page. */
+  .tools, #ui-bar, #ui-side, #ui-found, #ui-viewer { display: none; }
+
+  @media screen {
+    .js .page:not(.open), .js .topic > h2, .js .off { display: none; }
+    .js body { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+    .js #toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--surface); }
+    .js main { width: 100%; min-height: 100vh; }
+    .js .tools { display: block; }
+    .js #ui-side { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 10px; background: none; color: var(--quiet); cursor: pointer; }
+    .js #ui-side:hover { background: var(--tint); color: var(--accent-dark); }
+    .js #ui-found:not(.off) { display: block; margin-top: 0.5rem; }
+    .js #toc a:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+    .js #toc a[aria-current] { background: var(--tint); color: var(--accent-dark); font-weight: 600; }
+    .js [id] { scroll-margin-top: 5rem; }
+    .js .title { font-size: 2rem; letter-spacing: -0.025em; margin: 0 0 1.25rem; scroll-margin-top: 14rem; }
+    .js .open { animation: appear 0.18s ease-out; }
+    .js .about { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .about .for { background: var(--surface); border-radius: 99px; padding: 0.1rem 0.75rem; font-size: 0.85rem; }
+
+    .js .hero { background: var(--tint); color: var(--accent-dark); border-radius: 24px; padding: 2.5rem; margin-top: -0.5rem; }
+    .hero p { font-size: 1.1rem; margin: 0; max-width: 36em; }
+    .cards a { transition: box-shadow 0.15s, border-color 0.15s, transform 0.15s; }
+    .cards a:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
+
+    .tools label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--quiet); margin: 1rem 0 0.35rem 0.85rem; }
+    .field { position: relative; }
+    .field .icon { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--quiet); pointer-events: none; }
+    .tools input, .tools select { width: 100%; height: 2.9rem; padding: 0 1rem 0 2.75rem; border: 1px solid #81868f; border-radius: 12px; background: #fff; font-size: 0.95rem; appearance: none; text-overflow: ellipsis; }
+    .tools input:focus, .tools select:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+    .field .chevron { left: auto; right: 0.75rem; }
+    #ui-count { margin: 0.6rem 0 0 0.85rem; font-size: 0.9rem; color: var(--quiet); }
+    #ui-count:empty { display: none; }
+    #ui-found small { display: block; color: var(--quiet); font-weight: 400; }
+
+    .button { display: inline-flex; align-items: center; gap: 0.5rem; background: #fff; color: var(--accent-dark); border: 1px solid #81868f; border-radius: 99px; padding: 0.45rem 1.1rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    .button:hover { background: var(--tint); }
+    .page > .button { margin-top: 1.5rem; }
+    .zoom { display: block; text-align: left; max-width: 100%; padding: 0; border: 0; border-radius: 12px; background: none; cursor: zoom-in; }
+    .zoom img { display: block; }
+    .zoom-label { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; font-size: 0.9rem; font-weight: 600; color: var(--accent); }
+    .zoom-label .icon { width: 1rem; height: 1rem; }
+    .zoom:hover .zoom-label { text-decoration: underline; text-underline-offset: 3px; }
+    .zoom:disabled { cursor: default; color: inherit; }
+    .zoom:disabled .zoom-label { display: none; }
+    #ui-viewer { max-width: 96vw; max-height: 96vh; padding: 4rem 1.25rem 1.25rem; border: 0; border-radius: 20px; overflow: auto; }
+    #ui-viewer[open] { display: block; }
+    #ui-viewer::backdrop { background: rgba(15, 18, 25, 0.65); }
+    #ui-viewer img { display: block; max-width: none; box-shadow: none; }
+    #ui-viewer .button { position: fixed; top: calc(2vh + 0.75rem); right: calc(2vw + 1rem); }
+  }
+  /* Minimized, the sidebar is a strip with only its button. */
+  @media screen and (min-width: 801px) {
+    .js.mini body { grid-template-columns: 4.25rem minmax(0, 1fr); }
+    .js.mini #toc { padding-inline: 0.85rem; }
+    .js.mini #toc > :not(.top), .js.mini #toc .name { display: none; }
+    .js.mini #ui-side .icon { transform: scaleX(-1); }
+  }
+  @keyframes appear { from { opacity: 0; transform: translateY(6px); } }
+
+  @media screen and (max-width: 800px) {
+    h1 { font-size: 1.9rem; }
+    main { padding: 1.5rem 1.25rem 4rem; }
+    .js body { display: block; }
+    .js .title { font-size: 1.65rem; }
+    .js .hero { padding: 1.5rem; border-radius: 20px; }
+    .steps > li { padding-left: 3rem; }
+    .js #ui-bar { display: flex; align-items: center; gap: 0.75rem; position: sticky; top: 0; z-index: 2; padding: 0.6rem 1.25rem; background: #fff; border-bottom: 1px solid var(--line); font-weight: 650; }
+    .js #toc { position: fixed; z-index: 3; inset: 0 auto 0 0; width: min(320px, 86vw); height: auto; border-radius: 0 20px 20px 0; transform: translateX(-100%); visibility: hidden; transition: transform 0.2s, visibility 0.2s; }
+    .js.menu #toc { transform: none; visibility: visible; box-shadow: 0 0 0 100vmax rgba(15, 18, 25, 0.5); }
+    .js.menu body { overflow: hidden; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+  /* A guide prints on its own. Home prints the whole manual, with the contents first. */
   @media print {
-    nav#toc { page-break-after: always; }
-    h2 { page-break-before: always; }
-    h2:first-of-type, h2.short { page-break-before: auto; }
-    h2, h3 { page-break-after: avoid; }
-    tr, figure { page-break-inside: avoid; }
-    img { max-height: 190mm; width: auto; }
+    body { font-size: 11pt; line-height: 1.5; }
+    main, #toc { max-width: none; padding: 0; }
+    .js:not(.at-home) .page:not(.open), .js:not(.at-home) .topic > h2, .js:not(.at-home) #toc { display: none; }
+    .js:not(.at-home) .topic, .topic.short { break-after: auto !important; }
+    #toc, .topic { break-after: page; }
+    #ui-contents { columns: 2; }
+    #ui-contents > li { break-inside: avoid; }
+    #toc a { padding-block: 0.15rem; }
+    h2, h3, .about { break-after: avoid; }
+    tr, figure, .warning, .cards li { break-inside: avoid; }
+    .steps > li { padding-bottom: 0.7rem; min-height: 2.75rem; }
+    .warning { border: 1px solid #5c3300; }
+    img { max-height: 165mm; width: auto; box-shadow: none; }
+    .button, .role-list, .at-home .about-topic, .zoom-label, #toc .icon { display: none; }
+    .zoom { display: block; padding: 0; border: 0; background: none; }
+    .steps > li::before { background: none; color: #000; border: 1px solid #000; line-height: 2rem; }
     a { color: inherit; text-decoration: none; }
   }
 </style>
 </head>
 <body>
 
-<h1>Example App: User Manual</h1>
+<!-- Icons. For each topic in the contents list, use the one that fits best. -->
+<svg style="display: none">
+  <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2zm0 0v14"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="icon-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></symbol>
+  <symbol id="icon-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3-5.5 6.5-5.5s5.900 1.900 6.5 5.5M16 4.800a3.5 3.5 0 0 1 0 6.4M18 15c2 .7 3.200 2.4 3.5 5"/></symbol>
+  <symbol id="icon-list" viewBox="0 0 24 24"><path d="m3.5 6 1.5 1.5L7.5 5M3.5 13 5 14.5 7.5 12M11 6.5h9.5M11 13.5h9.5M11 19.5h9.5M4 19.5h2"/></symbol>
+  <symbol id="icon-file" viewBox="0 0 24 24"><path d="M13.5 3H6v18h12V7.5zm0 0v4.5H18M9 12.5h6M9 16.5h6"/></symbol>
+  <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 5.5h6l2 2.5h10v11H3z"/></symbol>
+  <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/></symbol>
+  <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol>
+  <symbol id="icon-start" viewBox="0 0 24 24"><path d="M5 21V4h13l-3 4.5L18 13H5"/></symbol>
+  <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.200c-.8.4-1.100.9-1.100 1.800M12 16.800v.1"/></symbol>
+  <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="icon-sidebar" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M16 9.5 13.5 12l2.5 2.5"/></symbol>
+  <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="icon-enlarge" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+  <symbol id="icon-print" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8M7 17H4V8h16v9h-3M7 14h10v6.5H7z"/></symbol>
+</svg>
 
-<p>Say what the app is for, and who this manual is for.</p>
+<div id="ui-bar"><button class="button" type="button" id="ui-menu" aria-expanded="false" aria-controls="toc"><svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg> Menu</button> <span>Example App manual</span></div>
 
-<nav id="toc">
-  <h2>Contents</h2>
-  <ul>
-    <li><a href="#getting-started">Getting started</a>
-      <ul>
-        <li><a href="#getting-started-sign-in">Sign in</a></li>
-      </ul>
-    </li>
-    <li><a href="#admin">Guides for admins</a>
-      <ul>
-        <li><a href="#admin-users-invite">Invite a person</a></li>
-      </ul>
-    </li>
-    <li><a href="#member">Guides for members</a>
+<!-- The contents list is also the sidebar. It has one link for each page. -->
+<nav id="toc" aria-label="Contents">
+  <div class="top">
+    <p class="name"><a href="#home"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg> Example App manual</a></p>
+    <button id="ui-side" type="button" aria-controls="toc"><svg class="icon" aria-hidden="true"><use href="#icon-sidebar"/></svg></button>
+  </div>
+  <div class="tools">
+    <label for="ui-search">Search</label>
+    <div class="field"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input id="ui-search" type="text" autocomplete="off" placeholder="Task or error message"></div>
+    <p id="ui-count" aria-live="polite"></p>
+    <div id="ui-role-choice"><label for="ui-role">My role</label>
+      <div class="field"><svg class="icon" aria-hidden="true"><use href="#icon-person"/></svg><select id="ui-role"><option value="">Choose a role</option></select><svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></div>
+    </div>
+  </div>
+  <ul id="ui-found" class="off"></ul>
+  <ul id="ui-contents">
+    <li><span class="topic-name"><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg> Tasks</span>
       <ul>
         <li><a href="#member-tasks-add">Add a task</a></li>
       </ul>
     </li>
-    <li><a href="#troubleshooting">Troubleshooting</a>
+    <li><span class="topic-name"><svg class="icon" aria-hidden="true"><use href="#icon-people"/></svg> People</span>
       <ul>
-        <li><a href="#troubleshooting-empty-title">"Title is required"</a></li>
+        <li><a href="#admin-users-invite">Invite a person</a></li>
       </ul>
     </li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="#support">Support</a></li>
+    <li><span class="topic-name"><svg class="icon" aria-hidden="true"><use href="#icon-start"/></svg> Getting started</span>
+      <ul>
+        <li><a href="#getting-started-sign-in">Sign in</a></li>
+      </ul>
+    </li>
+    <li><span class="topic-name"><svg class="icon" aria-hidden="true"><use href="#icon-help"/></svg> Help</span>
+      <ul>
+        <li><a href="#troubleshooting">Error messages</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#support">Support</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
 
-<h2 id="getting-started">Getting started</h2>
-<h3 id="getting-started-sign-in">Sign in</h3>
-<p>Say how each role gets an account, for example through an invitation email,
-and what the sign-in form asks for. Never print a working password.</p>
+<main>
 
-<!-- One h2 for each role, and one h3 for each flow. Ids have the form
-     role-feature or role-feature-flow. Keep them when the
+<!-- Everything with class "page" is shown on its own. -->
+<section class="page">
+  <div class="hero">
+    <h1 id="home">Example App: User Manual</h1>
+    <p>Say what the app is for, and who this manual is for. Search for what you need, or choose your role.</p>
+  </div>
+
+  <!-- One entry for each role. The link opens the guide that the role needs first.
+       If everyone has the same role, remove this list and every data-roles. -->
+  <h2 id="find-your-role">Choose your role</h2>
+  <ul class="cards">
+    <li><a data-role="member" href="#member-tasks-add"><strong>Member</strong> Works on tasks</a></li>
+    <li><a data-role="admin" href="#admin-users-invite"><strong>Admin</strong> Does everything a member does, and manages people</a></li>
+  </ul>
+
+  <!-- Only guides that the user named. If there are none, remove this part. -->
+  <h2 id="most-needed">Most needed</h2>
+  <ul class="cards">
+    <li><a href="#member-tasks-add"><strong>Add a task</strong> Write down something to do</a></li>
+  </ul>
+</section>
+
+<!-- One "topic" for each part of the app, and one "guide" for each flow.
+     data-roles lists every role that can use the guide.
+     Ids have the form role-feature or role-feature-flow. Keep them when the
      manual is rebuilt, because people and agents link to them. -->
-<h2 id="admin">Guides for admins</h2>
-<h3 id="admin-users-invite">Invite a person</h3>
-<ol>
-  <li>From the Dashboard, select <strong>Manage Users</strong>.</li>
-  <li>Select <strong>Invite</strong>, enter an email address, and select <strong>Send</strong>. The person appears in the list as "Invited".</li>
-</ol>
-<figure>
-  <img src="assets/admin-users-invite-list.png" alt="Manage Users page showing a table of usernames and roles">
-  <figcaption>The Manage Users page, listing every account and its role.</figcaption>
-</figure>
+<section class="topic">
+  <h2 id="tasks">Tasks</h2>
 
-<h2 id="member">Guides for members</h2>
-<h3 id="member-tasks-add">Add a task</h3>
-<ol>
-  <li>From Tasks, select <strong>New Task</strong>.</li>
-  <li>Enter a title and (optionally) a due date, then select <strong>Save Task</strong>.</li>
-</ol>
-<figure>
-  <img src="assets/member-tasks-add-form.png" alt="New Task form with Title and Due date fields">
-  <figcaption>The New Task form.</figcaption>
-</figure>
+  <article class="page guide" data-roles="member admin">
+    <h3 id="member-tasks-add">Add a task</h3>
+    <ol class="steps">
+      <li>From Tasks, select <strong>New Task</strong>.</li>
+      <li>Enter a title and, if you want, a due date.
+        <figure>
+          <img src="assets/member-tasks-add-form.png" alt="New Task form with Title and Due date fields">
+          <figcaption>The New Task form. Leave out the caption if the step already says it.</figcaption>
+        </figure>
+      </li>
+      <li>Select <strong>Save Task</strong>. The task appears at the top of the list.</li>
+    </ol>
+  </article>
+</section>
 
-<h2 id="troubleshooting" class="short">Troubleshooting</h2>
-<h3 id="troubleshooting-empty-title">"Title is required"</h3>
-<p>The Title field was empty. Enter a title, and select
-<strong>Save Task</strong> again.</p>
+<section class="topic">
+  <h2 id="people">People</h2>
 
-<h2 id="faq" class="short">FAQ</h2>
-<p>No questions yet.</p>
+  <article class="page guide" data-roles="admin">
+    <h3 id="admin-users-invite">Invite a person</h3>
+    <p class="warning">The invitation is sent at once. Check the address first.</p>
+    <ol class="steps">
+      <li>From the Dashboard, select <strong>Manage Users</strong>.</li>
+      <li>Select <strong>Invite</strong>, and enter an email address.</li>
+      <li>Select <strong>Send</strong>. The person appears in the list as "Invited".
+        <figure>
+          <img src="assets/admin-users-invite-list.png" alt="Manage Users page showing a table of usernames and roles">
+        </figure>
+      </li>
+    </ol>
+  </article>
+</section>
 
-<h2 id="support" class="short">Support</h2>
-<p>For help, contact <span class="todo">[add the support contact]</span>.</p>
+<section class="topic short">
+  <h2 id="getting-started">Getting started</h2>
+
+  <article class="page">
+    <h3 id="getting-started-sign-in">Sign in</h3>
+    <p>Say how each role gets an account, for example through an invitation email,
+    and what the sign-in form asks for. Never print a working password.</p>
+  </article>
+</section>
+
+<!-- All messages share one page. Search finds each of them. -->
+<section class="page">
+  <h2 id="troubleshooting">Error messages</h2>
+  <h3 id="troubleshooting-empty-title">"Title is required"</h3>
+  <p>The Title field was empty. Enter a title, and select
+  <strong>Save Task</strong> again.</p>
+</section>
+
+<section class="page">
+  <h2 id="faq">FAQ</h2>
+  <p>No questions yet.</p>
+</section>
+
+<section class="page">
+  <h2 id="support">Support</h2>
+  <p>For help, contact <span class="todo">[add the support contact]</span>.</p>
+</section>
+
+</main>
+
+<dialog id="ui-viewer" aria-label="Enlarged picture"><button class="button" type="button">Close</button></dialog>
+
+<script>
+// Shows one page at a time, and runs the sidebar, search, and enlarged pictures.
+// It reads everything from the HTML above, so new guides need no change here.
+// Translate TEXT if the manual is not in English.
+(() => {
+  const TEXT = {
+    roles: 'Roles', hide: 'Minimize the sidebar', show: 'Show the sidebar', forRoles: 'For: ', enlarge: 'Enlarge', printPage: 'Print this page', printAll: 'Print the whole manual',
+    none: 'Nothing found. Try fewer words.', results: n => n === 1 ? '1 result' : n + ' results',
+  };
+  const $ = id => document.getElementById(id);
+  const all = (selector, inside = document) => [...inside.querySelectorAll(selector)];
+  const make = (tag, props = {}, ...children) => {
+    const element = Object.assign(document.createElement(tag), props);
+    element.append(...children);
+    return element;
+  };
+  // Ignore case, accents, and curly quotes, so that a typed message matches the one in the manual.
+  const plain = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
+
+  const icon = name => {
+    const copy = document.querySelector('.icon').cloneNode(true);
+    copy.firstChild.setAttribute('href', '#icon-' + name);
+    return copy;
+  };
+
+  const root = document.documentElement;
+  const name = document.title;
+  const pages = all('.page');
+  const home = $('home').closest('.page');
+  const titleOf = page => page.querySelector('h1, h2, h3');
+  const rolesOf = page => (page.dataset.roles || '').split(/\s+/).filter(Boolean);
+  const topicOf = page => page.closest('.topic')?.querySelector('h2').textContent || '';
+  const roles = new Map(all('[data-role]').map(link => [link.dataset.role, link.querySelector('strong').textContent]));
+  const chooser = roles.size > 1;
+
+  // The role and a minimized sidebar are remembered for this manual on this computer, if the browser allows it.
+  const recall = what => { try { return localStorage.getItem(what + ' ' + location.pathname) || ''; } catch { return ''; } };
+  const remember = (what, value) => { try { localStorage.setItem(what + ' ' + location.pathname, value); } catch {} };
+  let chosen = recall('manual-role');
+  if (!roles.has(chosen)) chosen = '';
+  const choose = role => {
+    chosen = role;
+    remember('manual-role', role);
+  };
+
+  // Search looks in every page. A page with several titles, such as the error messages, gives one entry for each.
+  const entries = pages.filter(page => page !== home).flatMap(page => {
+    const titles = all('h2[id], h3[id]', page);
+    return titles.map((title, index) => {
+      let text = page.textContent;
+      if (titles.length > 1) {
+        text = title.textContent;
+        for (let next = title.nextElementSibling; next && next !== titles[index + 1]; next = next.nextElementSibling) text += ' ' + next.textContent;
+      }
+      const pictures = titles.length > 1 ? '' : all('img', page).map(image => image.alt).join(' ');
+      return { id: title.id, title: title.textContent, plainTitle: plain(title.textContent), text: plain(text + ' ' + topicOf(page) + ' ' + pictures), roles: rolesOf(page), topic: index ? titleOf(page).textContent : topicOf(page) };
+    });
+  });
+
+  for (const page of pages) {
+    const names = rolesOf(page).map(role => roles.get(role) || role).join(', ');
+    const forRoles = names && chooser ? TEXT.forRoles + names : '';
+    if (topicOf(page) || forRoles) {
+      const topic = make('span', { className: 'about-topic', textContent: topicOf(page) });
+      titleOf(page).before(make('p', { className: 'about' }, topic, ' ', forRoles && make('span', { className: 'for', textContent: forRoles })));
+    }
+    titleOf(page).tabIndex = -1;
+    if (page !== home) titleOf(page).classList.add('title');
+    page.append(make('button', { className: 'button', type: 'button', onclick: () => print() }, icon('print'), page === home ? TEXT.printAll : TEXT.printPage));
+  }
+
+  const viewer = $('ui-viewer');
+  const enlarged = make('img');
+  viewer.append(enlarged);
+  // Only a picture that is shown smaller than it is can be enlarged.
+  const resized = new ResizeObserver(changes => {
+    for (const { target } of changes) if (target.clientWidth) target.parentElement.disabled = target.naturalWidth <= target.clientWidth + 2;
+  });
+  for (const image of all('main figure img')) {
+    const button = make('button', { className: 'zoom', type: 'button', onclick: () => {
+      Object.assign(enlarged, { src: image.src, alt: image.alt });
+      viewer.showModal();
+    } });
+    image.replaceWith(button);
+    button.append(image, make('span', { className: 'zoom-label' }, icon('enlarge'), TEXT.enlarge));
+    resized.observe(image);
+  }
+  viewer.onclick = event => { if (event.target.tagName !== 'IMG') viewer.close(); };
+
+  // Before a role is chosen, the sidebar lists the roles in place of their guides.
+  const select = $('ui-role');
+  const roleList = make('li', { className: 'role-list' }, make('span', { className: 'topic-name' }, icon('people'), TEXT.roles), make('ul'));
+  for (const link of all('[data-role]')) {
+    const role = link.dataset.role;
+    select.append(make('option', { value: role, textContent: roles.get(role) }));
+    const copy = make('a', { href: link.getAttribute('href'), textContent: roles.get(role) });
+    roleList.lastChild.append(make('li', {}, copy));
+    for (const each of [link, copy]) each.addEventListener('click', () => { choose(role); find(''); });
+  }
+  $('ui-contents').prepend(roleList);
+  $('ui-role-choice').classList.toggle('off', !chooser);
+
+  const search = $('ui-search');
+  let current = home;
+
+  function sidebar() {
+    // A reader who follows a link to a guide sees the menu of a role that has it. That is not remembered.
+    const role = chosen || rolesOf(current)[0] || '';
+    select.value = role;
+    roleList.classList.toggle('off', !chooser || role !== '');
+    for (const link of all('#ui-contents a')) {
+      const page = $(decodeURIComponent(link.hash.slice(1)))?.closest('.page');
+      if (roleList.contains(link) || !page) continue;
+      const needs = rolesOf(page);
+      link.parentElement.classList.toggle('off', chooser && needs.length > 0 && !needs.includes(role));
+      if (page === current) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    for (const topic of $('ui-contents').children) {
+      if (topic !== roleList) topic.classList.toggle('off', !topic.querySelector('li:not(.off) > a, :scope > a'));
+    }
+  }
+
+  function find(query) {
+    if (search.value !== query) search.value = query;
+    const words = plain(query).split(' ').filter(Boolean);
+    const found = $('ui-found');
+    found.replaceChildren();
+    found.classList.toggle('off', !words.length);
+    $('ui-contents').classList.toggle('off', words.length > 0);
+    $('ui-count').textContent = '';
+    if (!words.length) return;
+
+    const role = select.value;
+    const rank = entry => (role && entry.roles.length && !entry.roles.includes(role) ? 10 : 0)
+      + (words.every(word => entry.plainTitle.includes(word)) ? 0 : entry.text.includes(words.join(' ')) ? 1 : 2);
+    const results = entries.filter(entry => words.every(word => entry.text.includes(word)))
+      .map(entry => [rank(entry), entry]).sort((a, b) => a[0] - b[0]);
+    for (const [score, entry] of results) {
+      const where = score >= 10 ? TEXT.forRoles + entry.roles.map(each => roles.get(each) || each).join(', ') : entry.topic;
+      found.append(make('li', {}, make('a', { href: '#' + encodeURIComponent(entry.id) }, entry.title, make('small', { textContent: where }))));
+    }
+    $('ui-count').textContent = results.length ? TEXT.results(results.length) : TEXT.none;
+  }
+
+  function open(moveFocus) {
+    let target;
+    try { target = $(decodeURIComponent(location.hash.slice(1))); } catch {}
+    // A link to a topic opens its first guide.
+    const page = target?.closest('.page') || target?.closest('.topic')?.querySelector('.page') || home;
+    const title = titleOf(page);
+    for (const each of pages) each.classList.toggle('open', each === page);
+    root.classList.toggle('at-home', page === home);
+    current = page;
+    document.title = page === home ? name : title.textContent + ' | ' + name;
+    sidebar();
+    menu(false);
+
+    const inside = target && page.contains(target) && target !== title;
+    if (inside) target.scrollIntoView();
+    else scrollTo(0, 0);
+    if (moveFocus) {
+      const place = inside ? target : title;
+      if (place.tabIndex < 0) place.tabIndex = -1;
+      place.focus({ preventScroll: true });
+    }
+  }
+
+  // On a phone, the sidebar covers the page, so the page must not take the keyboard while it is open.
+  function menu(show) {
+    const was = root.classList.contains('menu');
+    root.classList.toggle('menu', show);
+    $('ui-menu').setAttribute('aria-expanded', show);
+    document.querySelector('main').inert = show;
+    if (show) search.focus();
+    else if (was) $('ui-menu').focus();
+  }
+
+  const phone = matchMedia('(max-width: 800px)');
+  function minimize(small) {
+    root.classList.toggle('mini', small);
+    const label = small && !phone.matches ? TEXT.show : TEXT.hide;
+    $('ui-side').title = label;
+    $('ui-side').setAttribute('aria-label', label);
+    $('ui-side').setAttribute('aria-expanded', !small || phone.matches);
+  }
+  // On a phone, the same button closes the menu.
+  $('ui-side').onclick = () => {
+    if (phone.matches) return menu(false);
+    minimize(!root.classList.contains('mini'));
+    remember('manual-sidebar', root.classList.contains('mini') ? 'mini' : '');
+  };
+  phone.onchange = () => {
+    menu(false);
+    minimize(root.classList.contains('mini'));
+  };
+
+  select.onchange = () => {
+    choose(select.value);
+    find('');
+    sidebar();
+  };
+  search.oninput = () => find(search.value);
+  search.onkeydown = event => {
+    if (event.key === 'Enter') $('ui-found').querySelector('a')?.click();
+    if (event.key === 'Escape' && search.value) { find(''); event.stopPropagation(); }
+  };
+  $('ui-menu').onclick = () => menu(true);
+  addEventListener('click', event => {
+    const link = event.target.closest?.('a[href^="#"]');
+    // Choosing the page that is already open changes no address, so nothing else would close the menu.
+    if (link && link.hash === location.hash) open(true);
+    else if (root.classList.contains('menu') && !event.target.closest('#toc, #ui-menu')) menu(false);
+  });
+  addEventListener('keydown', event => { if (event.key === 'Escape' && root.classList.contains('menu')) menu(false); });
+  addEventListener('hashchange', () => open(true));
+
+  minimize(recall('manual-sidebar') === 'mini');
+  root.classList.add('js');
+  open(false);
+})();
+</script>
 
 </body>
 </html>
