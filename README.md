@@ -52,11 +52,15 @@ Install one or both.
 
 Skills load automatically when a request matches. To run one directly, type its name with the plugin prefix, for example `/diacritic:refactoring` or `/diacritic-workflow:review-loop`.
 
-To get later changes:
+To get later changes, run these in a terminal. The first refreshes the list of plugins, and the others update the ones you installed:
 
-```text
-/plugin marketplace update diacritic
+```bash
+claude plugin marketplace update diacritic
+claude plugin update diacritic@diacritic
+claude plugin update diacritic-workflow@diacritic
 ```
+
+Then run `/reload-plugins` in Claude Code, or restart it. To get changes automatically, type `/plugin`, open the Marketplaces tab, select `diacritic`, and turn on auto-update.
 
 ### Other agents
 
