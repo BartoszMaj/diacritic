@@ -40,6 +40,7 @@ These companion skills have the steps for specific techniques. Use them if they 
 | Need | Skill |
 |---|---|
 | Work out what is wrong | `code-smells` |
+| Review a change, or check a finished refactor | `design-review` |
 | Change the inside of a method | `composing-methods` |
 | Move code between classes or modules | `moving-features` |
 | Change how data is represented and protected | `organizing-data` |

@@ -117,7 +117,7 @@ Run the full set of checks at the end of each wave.
 | Quality | Is the code easier to read and change than before? Do the separate changes fit together in names and style? |
 | Tests | Do the tests cover what moved? Was any test weakened? Would they catch a mistake? |
 
-For a small diff, two reviewers are enough: behavior, and the rest combined.
+For a small diff, two reviewers are enough: behavior, and the rest combined. Give the behavior and quality reviewers the path of the `design-review` skill, if it is available. It has the checks for both.
 
 Where the code allows it, compare the old and new versions directly: run both on many generated inputs, and count the differences. It finds what reading misses. Write this script yourself before the first change, and run it after each wave. Let the behavior reviewer write a separate one, so that both do not share a blind spot.
 
