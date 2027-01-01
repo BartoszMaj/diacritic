@@ -8,11 +8,12 @@ The skills come in two plugins, which you can install separately.
 
 ### diacritic: refactoring and design
 
-Use `refactoring` for a change to a few files, and `refactoring-orchestrator` for a large one. The others cover specific problems and techniques.
+Use `refactoring` for a change to a few files, and `refactoring-orchestrator` for a large one. Use `design-review` to review a change. The others cover specific problems and techniques.
 
 | Skill | What it does |
 |---|---|
 | [code-smells](skills/code-smells/SKILL.md) | Finds code smells, checks each against its known exceptions, and reports which to fix first and with which refactoring. Does not edit code. Based on [Code Smells](https://refactoring.guru/refactoring/smells) from Refactoring.Guru. |
+| [design-review](skills/design-review/SKILL.md) | Reviews the structure and design of a diff, branch, or pull request through eight lenses that cover all the skills in this table, checks that a refactor kept behavior the same, and ranks what to fix before the merge, now, or later. Does not edit code. |
 | [composing-methods](skills/composing-methods/SKILL.md) | Breaks up and clarifies long or tangled methods with nine techniques, such as Extract Method and Replace Temp with Query, each with the checks that keep behavior the same. Based on [Composing Methods](https://refactoring.guru/refactoring/techniques/composing-methods) from Refactoring.Guru. |
 | [moving-features](skills/moving-features/SKILL.md) | Moves methods, fields, and responsibilities to the class or module where they belong with eight techniques, such as Extract Class and Hide Delegate, and checks callers, inheritance, and stored data first. Based on [Moving Features between Objects](https://refactoring.guru/refactoring/techniques/moving-features-between-objects) from Refactoring.Guru. |
 | [organizing-data](skills/organizing-data/SKILL.md) | Replaces magic numbers, type codes, and positional arrays with clear types, encapsulates fields and collections, and untangles links between classes, using fifteen techniques. Keeps stored data unchanged. Based on [Organizing Data](https://refactoring.guru/refactoring/techniques/organizing-data) from Refactoring.Guru. |

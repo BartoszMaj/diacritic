@@ -56,7 +56,7 @@ Pick the lenses that fit the change, and start all the reviewers in one message.
 | Interface | Changes that break clients, missing loading and error states, accessibility |
 | Quality | Duplication, needless complexity, names, code that ignores the project's own helpers |
 
-Correctness always runs. Give each reviewer the diff, the purpose of the change, and its lens. Leave out your own opinion and the other reviewers' findings, so that they stay independent.
+Correctness always runs. If the `design-review` skill from the `diacritic` plugin is available, give its path to the quality reviewer. Give each reviewer the diff, the purpose of the change, and its lens. Leave out your own opinion and the other reviewers' findings, so that they stay independent.
 
 ## 3. Confirm the findings
 

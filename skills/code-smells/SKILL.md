@@ -1,6 +1,6 @@
 ---
 name: code-smells
-description: Find and diagnose code smells, then name the refactoring that treats each one. Reports findings without editing code. Use whenever the user asks what is wrong with some code, why it is hard to change, whether it is well structured, or where the technical debt is; asks for a maintainability or design-quality review; asks what to refactor first; or names a smell such as long method, god class, duplicate code, feature envy, primitive obsession, shotgun surgery, or dead code. For carrying out a refactor, use the refactoring skill.
+description: Find and diagnose code smells, then name the refactoring that treats each one. Reports findings without editing code. Use whenever the user asks what is wrong with some code, why it is hard to change, whether it is well structured, or where the technical debt is; asks for a health check of existing code; asks what to refactor first; or names a smell such as long method, god class, duplicate code, feature envy, primitive obsession, shotgun surgery, or dead code. To review a diff, branch, or pull request, use the design-review skill. For carrying out a refactor, use the refactoring skill.
 ---
 
 # Code smells
